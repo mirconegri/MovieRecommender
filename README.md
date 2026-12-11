@@ -1,9 +1,9 @@
-# 🎬 Movie Recommender
+# Movie Recommender
 
 [![Python](https://img.shields.io/badge/Python-3-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-> 🌐 **<a href="https://movierecommender.mirconegri.com" target="_blank">Visit the project website</a>**
+> **[Visit the project website](https://movierecommender.mirconegri.com)**
 
 A desktop GUI application that recommends top-rated movies by genre using the TMDb API, displaying posters and ratings in a scrollable, dark, Netflix-inspired interface.
 
@@ -110,7 +110,7 @@ API_KEY = "YOUR_TMDB_API_KEY"
 To obtain a key:
 
 1. Create a free account at [themoviedb.org](https://www.themoviedb.org/)
-2. Go to **Settings → API** and generate a key
+2. Go to **Settings > API** and generate a key
 3. Replace the placeholder in `main.py`
 
 Without a valid key the genre fetch fails on startup and the app displays an error dialog.
@@ -119,21 +119,9 @@ Without a valid key the genre fetch fails on startup and the app displays an err
 
 ## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/your-feature`)
-3. Commit your changes with a clear message
-4. Open a Pull Request
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to contribute.
 
-For bugs or feature ideas, open an [Issue](https://github.com/mirconegri/MovieRecommender/issues).
-
-### Author
-
-**Mirco Negri** — Computer Science @ UniTrento
-
-[![Portfolio](https://img.shields.io/badge/Portfolio-00599C?style=for-the-badge&logo=globe&logoColor=white)](https://mirconegri.github.io/Portfolio/)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mirconegri)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mirco-negri-263810225)
-[![Gmail](https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:mirconegri06@gmail.com)
+Maintained by **Mirco Negri** — Computer Science @ UniTrento.
 
 ## License
 
