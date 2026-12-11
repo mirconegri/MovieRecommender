@@ -478,6 +478,11 @@ class MovieRecommenderApp(tk.Tk):
         dialog.configure(bg=theme.BACKGROUND)
         dialog.geometry("520x480")
         dialog.transient(self)
+        # Centre the dialog over the main window.
+        dialog.update_idletasks()
+        x = self.winfo_x() + (self.winfo_width() - 520) // 2
+        y = self.winfo_y() + (self.winfo_height() - 480) // 2
+        dialog.geometry(f"520x480+{max(x, 0)}+{max(y, 0)}")
 
         ttk.Label(dialog, text=movie.title, style="Title.TLabel", wraplength=480).pack(
             anchor="w", padx=16, pady=(16, 4)

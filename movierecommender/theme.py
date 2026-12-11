@@ -81,6 +81,14 @@ def apply_theme(root: tk.Tk) -> ttk.Style:
         arrowcolor=TEXT,
         font=BODY_FONT,
     )
+    # Keep the text readable when the combobox is readonly: some
+    # platforms otherwise render white text on a white field.
+    style.map(
+        "TCombobox",
+        fieldbackground=[("readonly", SURFACE)],
+        foreground=[("readonly", TEXT)],
+        background=[("readonly", SURFACE)],
+    )
     style.configure("TEntry", fieldbackground=SURFACE, foreground=TEXT, font=BODY_FONT)
     style.configure(
         "TSpinbox", fieldbackground=SURFACE, foreground=TEXT, font=BODY_FONT
