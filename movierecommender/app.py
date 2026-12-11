@@ -23,6 +23,7 @@ from .config import (
     SORT_OPTIONS,
     TMDB_API_SETTINGS_URL,
     get_api_key,
+    save_api_key,
 )
 from .favorites import FavoritesStore
 from .models import Movie
@@ -135,6 +136,12 @@ class MovieRecommenderApp(tk.Tk):
         ttk.Button(
             controls, text="Recommend Movies", command=self._on_recommend
         ).pack(side="left")
+        ttk.Button(
+            controls,
+            text="Change API key",
+            style="Secondary.TButton",
+            command=self._show_no_key_state,
+        ).pack(side="left", padx=(8, 0))
 
         modes = ttk.Frame(self)
         modes.pack(fill="x", padx=theme.PAD, pady=(0, theme.PAD))
@@ -453,9 +460,9 @@ class MovieRecommenderApp(tk.Tk):
         tk.Label(
             frame,
             text=(
-                "Set the TMDB_API_KEY environment variable or add it to a .env file "
-                "(see .env.example). Get a free key at themoviedb.org, under "
-                "Settings > API. Favorites still work without a key."
+                "Paste your free TMDb API key below and the app starts right "
+                "away. The key is saved in a .env file next to the app, so "
+                "you only enter it once. Favorites still work without a key."
             ),
             bg=theme.BACKGROUND,
             fg=theme.MUTED_TEXT,
@@ -463,12 +470,39 @@ class MovieRecommenderApp(tk.Tk):
             wraplength=600,
             justify="left",
         ).pack(anchor="w")
+        key_frame = tk.Frame(frame, bg=theme.BACKGROUND)
+        key_frame.pack(anchor="w", pady=(16, 0))
+        self.api_key_var = tk.StringVar()
+        key_entry = ttk.Entry(key_frame, textvariable=self.api_key_var, width=44)
+        key_entry.pack(side="left", padx=(0, 8))
+        key_entry.bind("<Return>", lambda _e: self._save_api_key())
+        ttk.Button(
+            key_frame, text="Save API key and start", command=self._save_api_key
+        ).pack(side="left")
         ttk.Button(
             frame,
             text="Open TMDb API settings",
             command=lambda: webbrowser.open(TMDB_API_SETTINGS_URL),
         ).pack(anchor="w", pady=(16, 0))
         self._set_status("No TMDb API key configured.")
+
+    def _save_api_key(self) -> None:
+        key = self.api_key_var.get().strip()
+        if not key:
+            self._set_status("Enter an API key first.")
+            messagebox.showwarning("Warning", "Enter an API key first.")
+            return
+        try:
+            path = save_api_key(key)
+            self.client = TMDbClient(key)
+        except (ValueError, OSError, TmdbError) as exc:
+            self._set_status(f"Could not save the API key: {exc}")
+            messagebox.showerror("Error", f"Could not save the API key:\n{exc}")
+            return
+        self._clear_grid()
+        self._show_empty("API key saved. Loading genres...")
+        self._set_status(f"API key saved to {path}. Loading genres...")
+        self._load_genres_in_background()
 
     # -- detail dialog --------------------------------------------------
 

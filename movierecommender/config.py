@@ -1,14 +1,17 @@
 """Configuration for Movie Recommender.
 
 The TMDb API key is never hardcoded. It comes from the
-``TMDB_API_KEY`` environment variable, or from a ``.env`` file
-(project root, working directory, or home). The ``.env`` file is
+``TMDB_API_KEY`` environment variable, from a ``.env`` file, or from
+the key the user types into the app itself (see :func:`save_api_key`:
+it is written to a ``.env`` file next to the app, or next to the
+``.exe`` for the standalone Windows build). The ``.env`` file is
 loaded by hand, so there is no ``python-dotenv`` dependency.
 """
 
 from __future__ import annotations
 
 import os
+import sys
 from pathlib import Path
 
 BASE_URL = "https://api.themoviedb.org/3"
@@ -40,15 +43,63 @@ SORT_OPTIONS = {
 }
 
 
+def _app_dir() -> Path:
+    # For the standalone .exe, the app lives next to the executable;
+    # otherwise it lives in the project root.
+    if getattr(sys, "frozen", False):
+        return Path(sys.executable).resolve().parent
+    return Path(__file__).resolve().parent.parent
+
+
 def _candidate_dotenv_paths() -> list[Path]:
     """Return .env locations to check, in priority order."""
     package_root = Path(__file__).resolve().parent.parent
-    candidates = [Path.cwd() / ".env", package_root / ".env", Path.home() / ".env"]
+    candidates = [
+        Path.cwd() / ".env",
+        _app_dir() / ".env",
+        package_root / ".env",
+        Path.home() / ".env",
+    ]
     seen: list[Path] = []
     for path in candidates:
         if path not in seen:
             seen.append(path)
     return seen
+
+
+def dotenv_path_for_saving() -> Path:
+    """Return the .env file to write a key to: next to the app, else home."""
+    app_dir = _app_dir()
+    if os.access(app_dir, os.W_OK):
+        return app_dir / ".env"
+    return Path.home() / ".env"
+
+
+def save_api_key(api_key: str, dotenv_path: Path | str | None = None) -> Path:
+    """Save a TMDb API key to a .env file and to this process.
+
+    Other lines in the file are kept, and an existing TMDB_API_KEY
+    line is replaced instead of duplicated. Raises ValueError for
+    an empty key.
+    """
+    key = api_key.strip()
+    if not key:
+        raise ValueError("API key must not be empty.")
+    path = Path(dotenv_path) if dotenv_path else dotenv_path_for_saving()
+    lines: list[str] = []
+    if path.is_file():
+        lines = path.read_text(encoding="utf-8").splitlines()
+    replaced = False
+    for index, line in enumerate(lines):
+        if line.strip().startswith("TMDB_API_KEY="):
+            lines[index] = f"TMDB_API_KEY={key}"
+            replaced = True
+    if not replaced:
+        lines.append(f"TMDB_API_KEY={key}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    os.environ["TMDB_API_KEY"] = key
+    return path
 
 
 def load_dotenv(dotenv_path: Path | str | None = None) -> dict[str, str]:

@@ -38,6 +38,30 @@ class TestConfig(unittest.TestCase):
     def test_load_dotenv_missing_file_returns_empty(self):
         self.assertEqual(config.load_dotenv(Path("/nonexistent/.env")), {})
 
+    def test_save_api_key_writes_file_and_sets_env(self):
+        dotenv = Path(self._tmp_dir()) / ".env"
+        with patch.dict(os.environ, {}, clear=True):
+            path = config.save_api_key("  new-key  ", dotenv)
+            self.assertEqual(path, dotenv)
+            self.assertEqual(os.environ["TMDB_API_KEY"], "new-key")
+            self.assertEqual(dotenv.read_text(encoding="utf-8"), "TMDB_API_KEY=new-key\n")
+
+    def test_save_api_key_replaces_existing_key_and_keeps_other_lines(self):
+        dotenv = Path(self._tmp_dir()) / ".env"
+        dotenv.write_text("OTHER=value\nTMDB_API_KEY=old-key\n", encoding="utf-8")
+        with patch.dict(os.environ, {}, clear=True):
+            config.save_api_key("new-key", dotenv)
+            self.assertEqual(
+                dotenv.read_text(encoding="utf-8"),
+                "OTHER=value\nTMDB_API_KEY=new-key\n",
+            )
+
+    def test_save_api_key_rejects_empty_key(self):
+        dotenv = Path(self._tmp_dir()) / ".env"
+        with self.assertRaises(ValueError):
+            config.save_api_key("   ", dotenv)
+        self.assertFalse(dotenv.exists())
+
     def test_defaults(self):
         self.assertEqual(config.DEFAULT_MIN_VOTES, 200)
         self.assertEqual(config.DEFAULT_PAGE_SIZE, 20)
