@@ -92,6 +92,12 @@ The previous single-file version is kept on the `old-version` branch.
 
 ## Getting Started
 
+### Download the Windows app
+
+No Python install is needed to run the app on Windows: download `MovieRecommender.exe` from the [Releases page](https://github.com/mirconegri/MovieRecommender/releases), put a `.env` file with your TMDb API key next to the `.exe` (see [Configuration and Environment](#configuration-and-environment)), and double-click it.
+
+The `.exe` is built automatically by GitHub Actions on every version tag (`v*.*.*`) using PyInstaller, and attached to the release. To make a new release, push a tag, for example `git tag v2.0.0 && git push origin v2.0.0`.
+
 ### Prerequisites
 
 - Python 3.12
