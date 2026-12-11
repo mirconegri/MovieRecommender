@@ -13,8 +13,8 @@ For bugs or feature ideas, open an [Issue](https://github.com/mirconegri/MovieRe
 
 ## Guidelines
 
-- Never commit a real TMDb API key. `main.py` ships with the `YOUR_TMDB_API_KEY` placeholder — keep it that way.
-- The app is a single-file Tkinter application (`main.py`) with no build step; keep it that way unless a split is discussed in an issue first.
+- Never commit a real TMDb API key. The key is read from the `TMDB_API_KEY` environment variable or a `.env` file (see `.env.example`); `.env` is ignored by git. Keep it that way.
+- The app is a modular Tkinter application: `main.py` is only the entry point and the code lives in the `movierecommender` package (`config`, `tmdb`, `models`, `posters`, `theme`, `widgets`, `favorites`, `app`). Keep new code in the module it belongs to and do not reintroduce a single-file structure.
 - If you add a dependency, add it to `requirements.txt` and note it in the Tech Stack table in `README.md`. Do not add dependencies that are imported nowhere.
-- Test by running `python3 main.py` with your own TMDb key and checking the genre flow, poster grid, pagination, and double-click-to-open behaviour.
+- Test with `python3 -m unittest discover -s tests -v`, then run `python3 main.py` with your own TMDb key and check the genre flow, poster grid, pagination, and double-click-to-open behaviour.
 - Screenshots in `images/` are referenced by the README — if you change the UI, update the matching screenshot.
