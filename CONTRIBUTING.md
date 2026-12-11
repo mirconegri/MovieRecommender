@@ -1,6 +1,6 @@
 # Contributing to Movie Recommender
 
-Contributions are welcome — especially the known cleanup items (removing the unused `pandas` dependency, reading the TMDb key from the environment instead of embedding it in source) and UI improvements.
+Contributions are welcome — especially UI improvements, new TMDb-powered views, and test coverage for the app window.
 
 ## How to contribute
 
