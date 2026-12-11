@@ -25,15 +25,15 @@ Built to solve a specific friction point: streaming platforms surface what they 
 
 | Main Interface | Genre Selection & Results |
 |:---:|:---:|
-| ![Screenshot 1](https://raw.githubusercontent.com/mirconegri/MovieRecommender/main/images/screenshot0.png) | ![Screenshot 2](https://raw.githubusercontent.com/mirconegri/MovieRecommender/main/images/screenshot1.png) |
+| ![Screenshot 1](images/screenshot0.png) | ![Screenshot 2](images/screenshot1.png) |
 
 | Scrollable Movie Grid | Poster Detail View |
 |:---:|:---:|
-| ![Screenshot 3](https://raw.githubusercontent.com/mirconegri/MovieRecommender/main/images/screenshot2.png) | ![Screenshot 4](https://raw.githubusercontent.com/mirconegri/MovieRecommender/main/images/screenshot3.png) |
+| ![Screenshot 3](images/screenshot2.png) | ![Screenshot 4](images/screenshot3.png) |
 
 **Full Dark UI**
 
-<p align="center"><img src="https://raw.githubusercontent.com/mirconegri/MovieRecommender/main/images/screenshot4.png"></p>
+<p align="center"><img src="images/screenshot4.png"></p>
 
 ## Features
 
