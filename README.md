@@ -28,9 +28,9 @@ Built to solve a specific friction point: streaming platforms surface what they 
 |:---:|:---:|
 | ![Discover view](images/screenshot-discover.png) | ![Movie detail dialog](images/screenshot-detail.png) |
 
-| Favorites |
-|:---:|
-| ![Favorites view](images/screenshot-favorites.png) |
+| Favorites | API Key Entry |
+|:---:|:---:|
+| ![Favorites view](images/screenshot-favorites.png) | ![API key entry](images/screenshot-apikey.png) |
 
 The screenshots were taken with sample data and generated placeholder posters, so the layout can be shown without a real API key. With a key configured, the app shows real TMDb posters and data.
 
@@ -46,6 +46,7 @@ The screenshots were taken with sample data and generated placeholder posters, s
 - Double-click any poster to open the movie's TMDb page in the system default browser
 - Custom dark theme throughout, defined in a single theme module, with no external UI library required
 - Starts without an API key: it shows an empty state explaining how to get one instead of exiting
+- In-app API key entry: paste the key into the app on the first run and it is saved next to the app, so there is nothing to edit by hand
 
 ## Tech Stack
 
@@ -79,7 +80,8 @@ MovieRecommender/
 ├── images/
 │   ├── screenshot-discover.png
 │   ├── screenshot-detail.png
-│   └── screenshot-favorites.png
+│   ├── screenshot-favorites.png
+│   └── screenshot-apikey.png
 ├── .env.example
 ├── .gitignore
 ├── requirements.txt
@@ -94,7 +96,7 @@ The previous single-file version is kept on the `old-version` branch.
 
 ### Download the Windows app
 
-No Python install is needed to run the app on Windows: download `MovieRecommender.exe` from the [Releases page](https://github.com/mirconegri/MovieRecommender/releases), put a `.env` file with your TMDb API key next to the `.exe` (see [Configuration and Environment](#configuration-and-environment)), and double-click it.
+No Python install is needed to run the app on Windows: download `MovieRecommender.exe` from the [Releases page](https://github.com/mirconegri/MovieRecommender/releases) and double-click it. On the first run, paste your free TMDb API key into the app itself — it is saved next to the `.exe` and you only enter it once (see [Configuration and Environment](#configuration-and-environment)).
 
 The `.exe` is built automatically by GitHub Actions on every version tag (`v*.*.*`) using PyInstaller, and attached to the release. To make a new release, push a tag, for example `git tag v2.0.0 && git push origin v2.0.0`.
 
@@ -129,7 +131,9 @@ python3 main.py
 
 ## Configuration and Environment
 
-The TMDb API key is read from the `TMDB_API_KEY` environment variable, or from a `.env` file in the project root, the current working directory, or the home directory. It is never hardcoded in the source. Copy `.env.example` to `.env` and fill it in:
+The easiest way to set the TMDb API key is inside the app: on the first run, paste the key into the field on the "No TMDb API key configured" screen and click **Save API key and start**. The key is saved in a `.env` file next to the app (or next to the `.exe` for the standalone Windows build), so you only enter it once. The **Change API key** button shows that screen again at any time.
+
+The key can also be set the manual way, from the `TMDB_API_KEY` environment variable, or from a `.env` file in the project root, the current working directory, or the home directory. It is never hardcoded in the source. Copy `.env.example` to `.env` and fill it in:
 
 ```bash
 cp .env.example .env
