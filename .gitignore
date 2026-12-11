@@ -17,3 +17,4 @@ Thumbs.db
 # Distribution
 build/
 dist/
+*.spec
