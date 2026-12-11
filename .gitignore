@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment and local secrets
+.env
+
+# Caches and OS files
+.cache/
+.DS_Store
+Thumbs.db
+
+# Distribution
+build/
+dist/
