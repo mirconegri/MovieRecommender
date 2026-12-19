@@ -1,6 +1,6 @@
 # Contributing to Movie Recommender
 
-Contributions are welcome — especially the known cleanup items (removing the unused `pandas` dependency, reading the TMDb key from the environment instead of embedding it in source) and UI improvements.
+Contributions are welcome — especially the known cleanup item of reading the TMDb key from the environment instead of embedding it in source, and UI improvements. This branch is the archived single-file version; new features belong on `main`.
 
 ## How to contribute
 
@@ -13,8 +13,8 @@ For bugs or feature ideas, open an [Issue](https://github.com/mirconegri/MovieRe
 
 ## Guidelines
 
-- Never commit a real TMDb API key. `main.py` ships with the `YOUR_TMDB_API_KEY` placeholder — keep it that way.
+- Never commit a real TMDb API key. `main.py` ships with the `YOUR PERSONAL API KEY` placeholder — keep it that way.
 - The app is a single-file Tkinter application (`main.py`) with no build step; keep it that way unless a split is discussed in an issue first.
-- If you add a dependency, add it to `requirements.txt` and note it in the Tech Stack table in `README.md`. Do not add dependencies that are imported nowhere.
+- If you add a dependency, add it to `requirements.txt` and note it in the Tech Stack section in `README.md`. Do not add dependencies that are imported nowhere.
 - Test by running `python3 main.py` with your own TMDb key and checking the genre flow, poster grid, pagination, and double-click-to-open behaviour.
 - Screenshots in `images/` are referenced by the README — if you change the UI, update the matching screenshot.
