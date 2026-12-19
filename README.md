@@ -9,6 +9,8 @@ A desktop GUI application that recommends top-rated movies by genre using the TM
 
 Built to solve a specific friction point: streaming platforms surface what they want to promote, not what is objectively highest-rated in a genre. This tool queries TMDb directly, filters by minimum vote count to avoid statistical noise, and pages through results so previously seen titles can be skipped without leaving the app.
 
+> This branch keeps the original single-file version of the app. The current modular version (2.0.1, with search, trending, sorting, a detail dialog and favorites) lives on the `main` branch.
+
 ## Table of Contents
 
 - [Preview](#preview)
@@ -23,17 +25,19 @@ Built to solve a specific friction point: streaming platforms surface what they 
 
 ## Preview
 
-| Main Interface | Genre Selection & Results |
+| Main interface at startup | Genre dropdown |
 |:---:|:---:|
-| ![Screenshot 1](images/screenshot0.png) | ![Screenshot 2](images/screenshot1.png) |
+| ![Main interface at startup](images/screenshot0.png) | ![Genre dropdown open](images/screenshot1.png) |
 
-| Scrollable Movie Grid | Poster Detail View |
+| Animation results grid | Action results grid |
 |:---:|:---:|
-| ![Screenshot 3](images/screenshot2.png) | ![Screenshot 4](images/screenshot3.png) |
+| ![Animation results in the poster grid](images/screenshot2.png) | ![Action results in the poster grid](images/screenshot3.png) |
 
-**Full Dark UI**
+**Crime results grid**
 
-<p align="center"><img src="images/screenshot4.png"></p>
+<p align="center"><img src="images/screenshot4.png" alt="Crime results in the poster grid"></p>
+
+This version has no movie detail dialog: double-clicking a poster opens the movie's TMDb page in the browser.
 
 ## Features
 
@@ -51,8 +55,6 @@ Built to solve a specific friction point: streaming platforms surface what they 
 - **HTTP:** `requests`
 - **Data source:** [TMDb API v3](https://developer.themoviedb.org/docs)
 
-> `requirements.txt` includes `pandas`, which is not imported or used anywhere in `main.py`. This dependency should be removed before any production or distribution use — it adds roughly 30 MB to the install footprint for no benefit.
-
 ## Project Structure
 
 ```
@@ -66,6 +68,7 @@ MovieRecommender/
 │   ├── screenshot3.png
 │   └── screenshot4.png
 ├── README.md
+├── CONTRIBUTING.md
 └── LICENSE
 ```
 
@@ -81,6 +84,7 @@ MovieRecommender/
 ```bash
 git clone https://github.com/mirconegri/MovieRecommender.git
 cd MovieRecommender
+git checkout old-version
 python3 -m venv venv
 source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
@@ -104,16 +108,16 @@ python3 main.py
 The TMDb API key is set as a constant at the top of `main.py`:
 
 ```python
-API_KEY = "YOUR_TMDB_API_KEY"
+API_KEY = "YOUR PERSONAL API KEY"
 ```
 
 To obtain a key:
 
 1. Create a free account at [themoviedb.org](https://www.themoviedb.org/)
 2. Go to **Settings > API** and generate a key
-3. Replace the placeholder in `main.py`
+3. Replace the `YOUR PERSONAL API KEY` placeholder in `main.py` with your key
 
-Without a valid key the genre fetch fails on startup and the app displays an error dialog.
+With the placeholder or an invalid key, the app still opens, but the genre dropdown stays empty and no movies can be fetched: this version does not check the HTTP status of TMDb responses, so an authentication error simply yields no genres. Only a network failure at startup (for example, no connection) shows an error dialog, and the app exits before the main window opens.
 
 > The key is embedded directly in source rather than read from an environment variable. If you fork this project, ensure `main.py` is excluded from any public commits that contain a real key — or refactor to read from `os.environ` instead.
 
